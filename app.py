@@ -132,7 +132,10 @@ elif st.session_state.etape == 3:
 # --- ÉTAPE 4 : LE CALENDRIER ---
 elif st.session_state.etape == 4:
     st.title(" Calendrier déverrouillé")
-    st.confetti() if hasattr(st, "confetti") else st.snow()
+    if hasattr(st, "confetti"):
+        st.confetti()
+    else:
+        st.snow()
     
     st.write("Après 5 ans de silence, la mission est un succès. Maintenant, le plus dur : trouver un créneau.")
     
