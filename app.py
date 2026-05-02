@@ -1,9 +1,44 @@
 import streamlit as st
+import time
 
-# Configuration de la page
-st.set_page_config(page_title="Mission retrouvailles ^^ ", page_icon="🍰")
+# --- CONFIGURATION ET STYLE ---
+st.set_page_config(page_title="Mission retrouvailles ^^", page_icon="🍰", layout="centered")
 
-# Initialisation des variables de progression
+# Injection de CSS pour un look "Master de Droit Chic & Fun"
+st.markdown("""
+    <style>
+    .main {
+        background: linear-gradient(135deg, #fff5e6 0%, #e6f2ff 100%);
+    }
+    .stButton>button {
+        width: 100%;
+        border-radius: 20px;
+        height: 3em;
+        background-color: #ffaa00;
+        color: white;
+        font-weight: bold;
+        border: none;
+        transition: 0.3s;
+    }
+    .stButton>button:hover {
+        background-color: #ffcc66;
+        transform: scale(1.02);
+    }
+    h1 {
+        color: #003366;
+        font-family: 'Helvetica Neue', sans-serif;
+    }
+    .status-box {
+        padding: 20px;
+        border-radius: 15px;
+        background-color: white;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+# --- INITIALISATION ---
 if 'etape' not in st.session_state:
     st.session_state.etape = 1
 if 'aime_speculoos' not in st.session_state:
@@ -12,97 +47,109 @@ if 'aime_speculoos' not in st.session_state:
 def passer_etape(nouvelle_etape):
     st.session_state.etape = nouvelle_etape
 
-# --- ÉTAPE 1 : Le Mea Culpa et la fuite du chat ---
+# --- BARRE DE PROGRESSION ---
+progression = {1: 0, 2: 33, 3: 66, 4: 100}
+st.progress(progression[st.session_state.etape])
+
+# --- ÉTAPE 1 : L'INTRO ---
 if st.session_state.etape == 1:
     st.title("Ton chat le petit malicieux 😈")
-    st.write("Coucou Marie ! On est d'accord, je bats des records mondiaux de lenteur pour répondre à tes messages...")
-    st.write("Mais j'ai une excellente excuse : je préparais une mission secrète pour fêter la fin de tes partiels et ton retour de Corse :)) ")
-    st.write("Alors que tu te balades tranquillement le long des quais de Seine, ta musique dans les oreilles, un drame se produit : ton chat surgit, te chipe ton chou à la vanille préféré, et s'enfuit en sautant sur une moto garée là ! 🏍️💨")
     
-    if st.button("Enfourcher une autre moto et le prendre en chasse ! 🏁"):
-        passer_etape(2)
-        st.rerun()
+    with st.container():
+        st.markdown('<div class="status-box">', unsafe_allow_html=True)
+        st.subheader("Rapport de situation :")
+        st.write("📍 **Lieu :** Quais de Seine, Paris")
+        st.write("👤 **Cible :** Marie, experte (oui oui je pèse mes mots mdrr) en Droit Urba")
+        st.write("⚠️ **Alerte :** Son chat a été aperçu fuyant avec un chou à la vanille, comme par hasard.")
+        st.markdown('</div>', unsafe_allow_html=True)
 
-# --- ÉTAPE 2 : La course poursuite et le test de Bruxelles ---
-elif st.session_state.etape == 2:
-    st.title("Course poursuite sur les quais 💨")
-    st.write("Vitesse grand V sur les pavés ! Tu slalomes entre les touristes et les pigeons. Ton chat, paniqué, commence à jeter des objets de la moto pour te ralentir.")
-    st.write("Oui je sais... j'ai légèrement fumé avant de créer cette histoire ahah.Bon retournons à ta mission !")
-    st.write("Soudain, il te lance un paquet mystère en provenance directe de Bruxelles...")
-    st.write("**Décision rapide :** Que fais-tu face à ce paquet de Spéculoos ?")
+    st.info("C'est vrai, je réponds lentement... Mais là, c'est une urgence nationale (au minimum mdrr).")
     
-    # On piège Marie pour savoir si elle aime ça
-    col1, col2 = st.columns(2)
+    st.write("Tu es sur les quais, ta musique dans les oreilles (là on est pas mal)... Quand soudain, ton chat(bien malicieux le polisson) saute sur une moto (logique tu me diras) et s'enfuit avec ton dessert !")
+    
+    if st.button("Lancer la course-poursuite à moto ! 🏍️💨"):
+        with st.spinner("Mise en route du moteur..."):
+            time.sleep(1)
+            passer_etape(2)
+            st.rerun()
+
+# --- ÉTAPE 2 : LA POURSUITE (MOTO + SPECULOOS) ---
+elif st.session_state.etape == 2:
+    st.title("🏍️ Fast & Furious : Essayes de ne pas mourir")
+    
+    col1, col2 = st.columns([2, 1])
     with col1:
-        if st.button("Je l'attrape au vol, j'adore ça ! 🍪"):
+        st.write("Tu slalomes entre les voitures de police et les pigeons parisiens.")
+        st.write("Ton chat, en plein excès de vitesse (on reste dans une réalité totale), se retourne et te lance un **projectile venu de Bruxelles** pour te déstabiliser !")
+    with col2:
+        st.title("🍪??")
+
+    st.warning("C'est un paquet de Spéculoos ! Que fais-tu ?")
+    
+    c1, c2 = st.columns(2)
+    with c1:
+        if st.button("Je l'attrape, j'adore ! 😋"):
             st.session_state.aime_speculoos = "Oui"
             passer_etape(3)
             st.rerun()
-    with col2:
-        if st.button("Je l'esquive, c'est pas mon truc 🙅‍♀️"):
+    with c2:
+        if st.button("Esquive ! Pas fan... 🙅‍♀️"):
             st.session_state.aime_speculoos = "Non"
             passer_etape(3)
             st.rerun()
 
-# --- ÉTAPE 3 : L'énigme d'Urba ---
+# --- ÉTAPE 3 : LE FACE À FACE JURIDIQUE ---
 elif st.session_state.etape == 3:
-    st.title("Face à face avec le félin 🐈")
+    st.title("Marie, as tu vraiment bossée ?")
     
-    # Petit message personnalisé selon son choix de spéculoos
+    st.write("Tu as coincé ton chat devant Notre-Dame. Il s'arrête, descend de la moto et sort un exemplaire du Code de l'Urbanisme.")
+    
     if st.session_state.aime_speculoos == "Oui":
-        st.success("Paquet de spéculoos sécurisé sous le bras (très bon choix !), tu parviens enfin à coincer ton chat près de Notre-Dame.")
-    else:
-        st.info("Après avoir brillamment esquivé les biscuits qui finissent dans la Seine, tu parviens enfin à coincer ton chat près de Notre-Dame.")
-        
-    st.write("Pour qu'il lâche le précieux chou à la vanille, il exige une réponse à une question de la plus haute importance (c'est un chat très à cheval sur le Code de l'Urbanisme).")
+        st.success("Le paquet de spéculoos est sain et sauf dans ta poche.")
     
+    st.markdown("""
+    <div style="background-color: #f0f2f6; padding: 20px; border-radius: 10px; border-left: 5px solid #003366;">
+    <b>Le Chat :</b> "Miaou (Marie), si tu veux revoir ton chou (for suure), prouve-moi que tu n'as pas dormi pendant tes partiels (ou fais semblant de travailler du moins)..."
+    </div>
+    """, unsafe_allow_html=True)
+    
+    st.write("")
     reponse = st.radio(
-        "Selon les dernières révisions du PLU, où a-t-il le droit de construire sa nouvelle litière ?",
-        [
-            "Choisis une réponse...",
-            "Dans la litière actuelle (Zone non constructible)", 
-            "Sur ton oreiller (Zone d'Aménagement Concerté - ZAC)", 
-            "Dans la boîte du chou à la vanille"
-        ]
+        "Question : Dans quelle zone du PLU peut-il installer sa litière géante ?",
+        ["...", "Zone Naturelle (N)", "Zone d'Aménagement Concerté (Sur ton oreiller)", "Zone Urbaine de Choux (ZC)"]
     )
     
-    if st.button("Valider la réponse !"):
-        if reponse == "Sur ton oreiller (Zone d'Aménagement Concerté - ZAC)":
-            st.success("Bonne réponse ! (Même si c'est tragique pour ton oreiller mdrr et que mes connaissances juridique sont limitées). Ton chat te rend enfin ton chou à la vanille ! 🥯")
+    if st.button("Soumettre le dossier juridique"):
+        if "oreiller" in reponse:
             st.balloons()
+            st.success("Victoire (même si j'ai douté...) ! Ton chat s'incline devant ton savoir (et moi aussi). Il te rend le chou (un peu écrasé, mais vanillé).")
+            time.sleep(2)
             passer_etape(4)
             st.rerun()
-        elif reponse != "Choisis une réponse...":
-            st.error("Ton chat te regarde avec mépris. Essaie encore !")
+        elif reponse != "...":
+            st.error("Ton chat demande un recours en cassation. Réessaie !")
 
-# --- ÉTAPE 4 : Le Calendrier ---
+# --- ÉTAPE 4 : LE CALENDRIER ---
 elif st.session_state.etape == 4:
-    st.title("Victoire ! 🎉")
-    st.write("Maintenant que tu as récupéré ton précieux chou, que tes partiels sont derrière toi et qu'on doit rattraper 5 ans de retard après cette course de moto... il est temps d'aller fêter ça !")
-    st.write("Dis-moi quand tu es disponible entre la semaine du 22 et celle du 29 juin :")
+    st.title(" Calendrier déverrouillé")
+    st.confetti() if hasattr(st, "confetti") else st.snow()
     
-    # Les deux semaines couvertes
-    jours_dispos = [
-        "Semaine 1 : Lundi 22 juin", "Semaine 1 : Mardi 23 juin", "Semaine 1 : Mercredi 24 juin", 
-        "Semaine 1 : Jeudi 25 juin", "Semaine 1 : Vendredi 26 juin", "Week-end du 27-28 juin", 
-        "Semaine 2 : Lundi 29 juin", "Semaine 2 : Mardi 30 juin", "Semaine 2 : Mercredi 1er juillet",
-        "Semaine 2 : Jeudi 2 juillet", "Semaine 2 : Vendredi 3 juillet", "Week-end du 4-5 juillet"
-    ]
+    st.write("Après 5 ans de silence, la mission est un succès. Maintenant, le plus dur : trouver un créneau.")
     
-    choix_dates = st.multiselect("Sélectionne toutes tes disponibilités :", jours_dispos)
+    st.markdown("### Tes dispos pour Paris :p :")
     
-    if st.button("Envoyer mes dispos !"):
-        if len(choix_dates) > 0:
-            st.success("C'est noté ! J'attends ça avec impatience. 😉")
-            
-            # Message final qui rappelle la blague des messages en retard
-            st.info(" Fais-moi un petit message avec les dates que tu as choisies... Promis, cette fois-ci, je réponds avant 2031 !")
-            
-            # Petit mémo pour toi (qui s'affiche pour elle)
+    col_a, col_b = st.columns(2)
+    with col_a:
+        st.info("Semaine du 22 Juin")
+        d1 = st.multiselect("Jours dispos (S1) :", ["Lun 22", "Mar 23", "Mer 24", "Jeu 25", "Ven 26", "Week-end"])
+    with col_b:
+        st.info("Semaine du 29 Juin")
+        d2 = st.multiselect("Jours dispos (S2) :", ["Lun 29", "Mar 30", "Mer 1", "Jeu 2", "Ven 3", "Week-end"])
+
+    if st.button("Valider et m'envoyer le signal "):
+        if d1 or d2:
+            st.success("Signal envoyé ! Promis, je réponds avant 2031 cette fois. 😉")
             if st.session_state.aime_speculoos == "Oui":
-                st.caption("*(Note pour l'organisateur : penser à ramener les spéculoos de Bruxelles).*")
-            else:
-                st.caption("*(Note pour l'organisateur : annuler la commande de spéculoos).*")
-                
+                st.write("🍫 *Note secrète : La cargaison de Bruxelles est confirmée.*")
         else:
-            st.warning("N'oublie pas de sélectionner au moins un jour !")
+            st.warning("Sélectionne au moins une date pour débloquer la suite !")
